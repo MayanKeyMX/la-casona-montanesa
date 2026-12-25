@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/style.css"></head><body>
 <a class="skip" href="#trato" data-en="Skip to booking">Ir a reservar</a>
 <header class="top"><a class="brand" href="#inicio"><img src="/img/logo.png" alt="" width="46" height="46"><span>La Casona Montañesa</span></a>
-<nav aria-label="Principal"><a href="#habitaciones" data-en="Rooms">Habitaciones</a><a href="#hacemos" data-en="Weddings and events">Bodas y eventos</a><a href="#llegar" data-en="Find us">Cómo llegar</a></nav>
+<nav aria-label="Principal"><a href="#film" data-en="The film">El video</a><a href="#habitaciones" data-en="Rooms">Habitaciones</a><a href="#hacemos" data-en="Weddings and events">Bodas y eventos</a><a href="#llegar" data-en="Find us">Cómo llegar</a></nav>
 <button class="lang" id="lang" type="button" role="switch" aria-checked="false" aria-label="English"><span lang="es">ES</span><span lang="en">EN</span></button></header>
 <main>
 <section class="hero" id="inicio">
@@ -25,22 +25,18 @@
  </form>
 </section>
 
+<section class="film" id="film" aria-label="Recorrido por La Casona" data-en-label="A flight through La Casona">
+<video id="v" muted loop playsinline preload="none" poster="/img/porton.webp"><source src="/film.mp4" type="video/mp4"></video>
+<p class="cap" id="cap" aria-hidden="true"></p>
+<div class="filmbar"><a class="go" href="#trato" data-en="Choose my dates">Elegir mis fechas</a><button class="pause" id="vp" type="button"></button></div>
+<p class="made" data-en="Film created with AI from the hotel’s photos. The guests shown are not real people.">Video creado con IA a partir de fotos del hotel. Los invitados no son personas reales.</p></section>
+
 <section class="rooms" id="habitaciones"><div class="rh"><h2 data-en="Pick your room">Escoge tu habitación</h2><p id="when"></p></div>
 <ul id="cards"></ul><p class="fine" data-en="Every room has a private bathroom and TV. Photos are for reference.">Todas con baño privado y TV. Fotos de referencia.</p></section>
 
 <section class="reel" id="hacemos" aria-label="Lo que puedes celebrar aquí" data-en-label="What you can host here"><div class="shots" id="shots" aria-hidden="true"></div>
 <div class="words" id="words"></div>
 <div class="say"><p id="say" ></p><div><button class="go" id="plan" type="button"></button><button class="pause" id="pause" type="button"></button></div></div></section>
-
-<section class="film" id="film" aria-label="Llegar a La Casona"><div class="stage">
- <figure data-o="50% 66%" data-z="3.6"><img src="/img/porton.webp" alt="Portón blanco de la entrada"><figcaption data-en="Leave the road behind.">Deja la carretera atrás.</figcaption></figure>
- <figure data-o="50% 58%" data-z="2.2"><img src="/img/sendero.webp" alt="Camino de árboles hacia la casona"><figcaption data-en="The trees walk you in.">Los árboles te acompañan.</figcaption></figure>
- <figure data-o="50% 45%" data-z="1.7"><img src="/img/lobby.webp" alt="Salón con mecedoras" loading="lazy"><figcaption data-en="Pick a rocking chair.">Escoge tu mecedora.</figcaption></figure>
- <figure data-o="60% 50%" data-z="1.35"><img src="/img/infinita.webp" alt="Piscina con el cielo reflejado" loading="lazy"><figcaption data-en="Let the day go by.">Deja pasar el día.</figcaption></figure>
- <figure data-o="50% 60%" data-z="1.4"><img src="/img/atardecer.webp" alt="Kiosco de guadua iluminado al atardecer" loading="lazy"><figcaption data-en="Then the lights come on.">Y entonces se encienden las luces.</figcaption></figure>
- <figure data-o="60% 60%" data-z="1.2"><img src="/img/noche.webp" alt="La casona de noche" loading="lazy"><figcaption><span data-en="Stay the night.">Quédate esta noche.</span> <a class="go" href="#trato" data-en="Choose my dates">Elegir mis fechas</a></figcaption></figure>
-</div></section>
-
 
 <section class="all"><h2 data-en="It’s all here">Todo está aquí</h2>
 <ul data-list></ul><p class="hours" data-en="Check in from 3:00 pm, check out by 1:00 pm. The pool is open 8:00 am to 8:00 pm.">Check-in desde las 3:00 p. m. y check-out hasta la 1:00 p. m. Piscina abierta de 8:00 a. m. a 8:00 p. m.</p></section>

@@ -55,12 +55,16 @@ const q=new URLSearchParams(location.search).get('lang');
 setLang(['es','en'].includes(q)?q:s||(navigator.language.startsWith('es')?'es':'en'));$('#lang').onclick=()=>setLang(L==='es'?'en':'es');
 /* booking dock */
 new IntersectionObserver(([e])=>$('#dock').classList.toggle('on',!e.isIntersecting)).observe($('#trato'));
-/* arrival film: each photo is pushed into until the next one takes over */
-if(!calm){const F=$$('.film figure'),film=$('#film');F.forEach(f=>f.firstElementChild.style.transformOrigin=f.dataset.o);let tick=0;
- const run=()=>{tick=0;const r=film.getBoundingClientRect(),h=innerHeight;if(r.bottom<0||r.top>h)return;const p=Math.min(1,Math.max(0,-r.top/(r.height-h)))*F.length;
-  F.forEach((f,i)=>{const t=p-i,last=i===F.length-1,fin=i?Math.min(1,Math.max(0,(t+.25)/.25)):1,on=t>-.25&&(t<1.02||last);f.style.visibility=on?'visible':'hidden';if(!on)return;f.style.opacity=fin;
-   const k=Math.min(1,Math.max(0,(t+.25)/1.25));f.firstElementChild.style.transform=`scale(${1+(f.dataset.z-1)*k*k})`;const c=f.querySelector('figcaption');c.style.opacity=last?Math.min(1,fin):Math.max(0,Math.min(1,(.85-t)/.2))})};
- addEventListener('scroll',()=>{tick||=requestAnimationFrame(run)},{passive:true});addEventListener('resize',run);run()}
+/* film: plays only while on screen; captions follow the shots */
+const C=[
+ [0,'Deja la carretera atrás.','Leave the road behind.'],[9.5,'Pasa, estás en tu casa.','Come in, you’re home.'],
+ [17,'Arte en cada pared.','Art on every wall.'],[24.5,'Di que sí junto a la piscina.','Say yes by the pool.'],
+ [28,'Y entonces se encienden las luces.','Then the lights come on.'],[32.8,'Baila hasta tarde.','Dance until late.'],[38.6,'Tu casa lejos de casa.','Your home away from home.']];
+{const v=$('#v'),cap=$('#cap');let want=!calm,last=-1;const lab=()=>$('#vp').textContent=want?(L==='es'?'Pausar':'Pause'):(L==='es'?'Reproducir':'Play');
+ const text=()=>{const i=C.findLastIndex(c=>v.currentTime>=c[0]);if(i===last)return;last=i;cap.style.opacity=0;setTimeout(()=>{cap.textContent=C[Math.max(0,last)][L==='es'?1:2];cap.style.opacity=1},v.currentTime?350:0)};
+ v.ontimeupdate=text;addEventListener('relabel',()=>{last=-1;text();lab()});text();lab();
+ $('#vp').onclick=()=>{want=!want;want?v.play():v.pause();lab()};
+ new IntersectionObserver(([e])=>{e.isIntersecting&&want?v.play().catch(()=>{}):v.pause()},{threshold:.25}).observe(v)}
 /* living pool: the photo's water ripples and mirrors the headline */
 (async()=>{if(calm)return;const cv=$('#agua'),gl=cv.getContext('webgl',{alpha:false});if(!gl)return;
  const im=new Image();im.src='/img/reflejo.webp';try{await im.decode();await document.fonts.load('800 40px Archivo')}catch{return}

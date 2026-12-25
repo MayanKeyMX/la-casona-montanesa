@@ -20,6 +20,9 @@ await Promise.all(P.map(async([s,o,trim])=>{
   const out=await enhance(Buffer.from(await r.arrayBuffer()),{trim,width:WIDTH[o]||(o.startsWith('hab')?1200:1920),color:people.includes(o)?1.12:1.24});
   await writeFile(`dist/img/${o}.webp`,out);
 }));
+// The finished film (three Higgsfield flights joined, 42 s, 1080p, silent)
+const f=await fetch('https://d2ol7oe51mr4n9.cloudfront.net/user_3K1eFkxFueK50wlcWYAN3iVhFBl/cb59ddf3-1bcf-4874-94dd-8514d54c585f.mp4');
+if(!f.ok) throw new Error('film: '+f.status); await writeFile('dist/film.mp4',Buffer.from(await f.arrayBuffer()));
 const l=await fetch(B+'logo.png'); await writeFile('dist/img/logo.png',Buffer.from(await l.arrayBuffer()));
 console.log('photos',P.length);
 }
