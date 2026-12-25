@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Casona Montañesa: hagamos negocios</title>
+<meta name="description" content="Hotel campestre en Montenegro, Quindío, a 3 km del Parque del Café. Estadías, bodas y eventos de empresa.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#07203a">
+<link rel="icon" href="/img/logo.png"><link rel="preload" as="image" href="/img/reflejo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..850&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"></head><body>
+<a class="skip" href="#trato" data-en="Skip to booking">Ir a reservar</a>
+<header class="top"><a class="brand" href="#inicio"><img src="/img/logo.png" alt="" width="46" height="46"><span>La Casona Montañesa</span></a>
+<nav aria-label="Principal"><a href="#habitaciones" data-en="Rooms">Habitaciones</a><a href="#hacemos" data-en="Weddings and events">Bodas y eventos</a><a href="#llegar" data-en="Find us">Cómo llegar</a></nav>
+<button class="lang" id="lang" type="button" role="switch" aria-checked="false" aria-label="English"><span lang="es">ES</span><span lang="en">EN</span></button></header>
+<main>
+<section class="hero" id="inicio">
+ <img class="still" src="/img/reflejo.webp" alt="La casona reflejada en la piscina al atardecer" data-en-alt="The house reflected in the pool at dusk">
+ <canvas id="agua" aria-hidden="true"></canvas>
+ <div class="hero-head"><h1 id="h1" data-en="Let’s do business.">Hagamos negocios.</h1></div>
+ <form class="deal" id="trato">
+  <p class="tag" data-en="You bring the people. We bring the pool, the mountains and breakfast.">Tú traes la gente. Nosotros ponemos la piscina, las montañas y el desayuno.</p>
+  <p class="sentence"><span data-en="We are">Somos</span> <input id="n" type="number" min="1" max="150" value="2" inputmode="numeric" aria-label="Personas" data-en-label="Guests"> <span data-en="people, coming for">personas y venimos a</span>
+  <select id="por" aria-label="Motivo" data-en-label="Occasion"><option value="stay" data-en="a getaway">descansar</option><option value="wedding" data-en="a wedding">una boda</option><option value="work" data-en="a company event">un evento de empresa</option><option value="party" data-en="a celebration">una celebración</option></select>
+  <span data-en="from">del</span> <input id="d1" type="date" aria-label="Llegada" data-en-label="Arrival"> <span data-en="to">al</span> <input id="d2" type="date" aria-label="Salida" data-en-label="Departure">.</p>
+  <div class="act"><button class="go" id="go" type="submit">Ver tarifas</button><p id="hint" aria-live="polite"></p></div>
+ </form>
+</section>
+
+<section class="rooms" id="habitaciones"><div class="rh"><h2 data-en="Pick your room">Escoge tu habitación</h2><p id="when"></p></div>
+<ul id="cards"></ul><p class="fine" data-en="Every room has a private bathroom and TV. Photos are for reference.">Todas con baño privado y TV. Fotos de referencia.</p></section>
+
+<section class="reel" id="hacemos" aria-label="Lo que puedes celebrar aquí" data-en-label="What you can host here"><div class="shots" id="shots" aria-hidden="true"></div>
+<div class="words" id="words"></div>
+<div class="say"><p id="say" ></p><div><button class="go" id="plan" type="button"></button><button class="pause" id="pause" type="button"></button></div></div></section>
+
+<section class="film" id="film" aria-label="Llegar a La Casona"><div class="stage">
+ <figure data-o="50% 66%" data-z="3.6"><img src="/img/porton.webp" alt="Portón blanco de la entrada"><figcaption data-en="Leave the road behind.">Deja la carretera atrás.</figcaption></figure>
+ <figure data-o="50% 58%" data-z="2.2"><img src="/img/sendero.webp" alt="Camino de árboles hacia la casona"><figcaption data-en="The trees walk you in.">Los árboles te acompañan.</figcaption></figure>
+ <figure data-o="50% 45%" data-z="1.7"><img src="/img/lobby.webp" alt="Salón con mecedoras" loading="lazy"><figcaption data-en="Pick a rocking chair.">Escoge tu mecedora.</figcaption></figure>
+ <figure data-o="60% 50%" data-z="1.35"><img src="/img/infinita.webp" alt="Piscina con el cielo reflejado" loading="lazy"><figcaption data-en="Let the day go by.">Deja pasar el día.</figcaption></figure>
+ <figure data-o="50% 60%" data-z="1.4"><img src="/img/atardecer.webp" alt="Kiosco de guadua iluminado al atardecer" loading="lazy"><figcaption data-en="Then the lights come on.">Y entonces se encienden las luces.</figcaption></figure>
+ <figure data-o="60% 60%" data-z="1.2"><img src="/img/noche.webp" alt="La casona de noche" loading="lazy"><figcaption><span data-en="Stay the night.">Quédate esta noche.</span> <a class="go" href="#trato" data-en="Choose my dates">Elegir mis fechas</a></figcaption></figure>
+</div></section>
+
+
+<section class="all"><h2 data-en="It’s all here">Todo está aquí</h2>
+<ul data-list></ul><p class="hours" data-en="Check in from 3:00 pm, check out by 1:00 pm. The pool is open 8:00 am to 8:00 pm.">Check-in desde las 3:00 p. m. y check-out hasta la 1:00 p. m. Piscina abierta de 8:00 a. m. a 8:00 p. m.</p></section>
+
+<section class="find" id="llegar"><img src="/img/pano.webp" alt="Vista panorámica de la piscina, la casona y el kiosco" data-en-alt="Panorama of the pool, house and pavilion" loading="lazy">
+<div><h2 data-en="3 km from Parque del Café">A 3 km del Parque del Café</h2><p data-en="Vereda Cantores, Montenegro, Quindío. Take entrance 8B and drive 2.5 km.">Vereda Cantores, Montenegro, Quindío. Toma la entrada 8B y recorre 2,5 km.</p>
+<p class="links"><a href="https://www.google.com/maps/dir/?api=1&destination=4.5394563,-75.7933654&travelmode=driving" data-en="Open in Google Maps">Abrir en Google Maps</a><a href="https://waze.com/ul?ll=4.5394563,-75.7933654&navigate=yes" data-en="Open in Waze">Abrir en Waze</a></p></div></section>
+
+<section class="end"><h2 data-en="Do we have a deal?">¿Trato hecho?</h2><p data-en="Book direct with the hotel and skip the platform fees.">Reserva directo con el hotel y evita las comisiones de las plataformas.</p>
+<div><a class="go" href="#trato" data-en="Choose my dates">Elegir mis fechas</a><a class="wa" data-wa href="https://wa.me/573174221785" data-en="Talk on WhatsApp">Hablar por WhatsApp</a></div></section>
+</main>
+<footer><p>+57 317 422 1785, +57 315 668 0308<br><a href="mailto:casonamontanesaquindio@gmail.com">casonamontanesaquindio@gmail.com</a></p>
+<p><a href="https://www.instagram.com/hotellacasonamontanesa">Instagram</a> <a href="https://www.facebook.com/lacasonamontanesaquindio">Facebook</a> <a href="https://www.tiktok.com/@casonamontanesa">TikTok</a> <a href="https://lacasonamontanesa.com/es/reglamento" data-en="Hotel policies">Políticas y reglamento</a></p>
+<p class="note" data-en="Design concept. The hotel’s official site is lacasonamontanesa.com.">Propuesta de diseño. El sitio oficial del hotel es lacasonamontanesa.com.</p></footer>
+<div class="dock" id="dock"><a class="go" href="#trato" data-en="Book">Reservar</a><a class="wa" data-wa href="https://wa.me/573174221785">WhatsApp</a></div>
+<script src="/app.js" type="module"></script></body></html>
