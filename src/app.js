@@ -64,17 +64,24 @@ if(!calm){const F=$$('.film figure'),film=$('#film');F.forEach(f=>f.firstElement
 /* living pool: the photo's water ripples and mirrors the headline */
 (async()=>{if(calm)return;const cv=$('#agua'),gl=cv.getContext('webgl',{alpha:false});if(!gl)return;
  const im=new Image();im.src='/img/reflejo.webp';try{await im.decode();await document.fonts.load('800 40px Archivo')}catch{return}
- const fs=`precision highp float;uniform sampler2D P,H;uniform vec2 R,O,S;uniform float t,W;uniform vec3 D[8];
- vec3 ph(vec2 c){return texture2D(P,clamp((c-O)/S,0.,1.)).rgb;}
+ /* the photo itself is untouched apart from color and contrast; only the water surface moves. .487 is its waterline */
+ const fs=`precision highp float;uniform sampler2D P,H;uniform vec2 R,O,S;uniform float t,W,T;uniform vec3 D[8];
+ const vec3 Y=vec3(.3,.59,.11);
+ vec2 at(vec2 c){vec2 p=vec2(.5,.487);float e=1.-exp(-T*.8);return p+((c-O)/S-p)/(1.13-.1*e+.012*sin(T*.12));}
+ vec3 px(vec2 q){return texture2D(P,clamp(q,0.,1.)).rgb;}
+ vec3 rich(vec3 k,float s){float l=dot(k,Y),m=max(k.r,max(k.g,k.b)),n=min(k.r,min(k.g,k.b));return max(vec3(0.),mix(vec3(l),k,1.+s*(1.-.6*(m-n))));}
  void main(){vec2 c=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);float d=c.y-W;vec3 k;
- if(d<0.){k=ph(c);float up=smoothstep(0.,1.,-d/W);k=pow(k,vec3(1.25))*mix(vec3(1.05,1.02,1.),vec3(.4,.66,1.02),up);k=mix(vec3(dot(k,vec3(.3,.59,.11))),k,1.3);}
+ if(d<0.){vec2 q=at(c);k=rich(px(q),.62);k=mix(k,k*k*(3.-2.*k),.18);k*=mix(1.05,.70,smoothstep(.55,1.,-d/W));}
  else{float z=d/(R.y-W),u=R.y/900.;float pz=.18+z;vec2 g=vec2(c.x/u/pz,d/u/pz);
  vec2 f=vec2(sin(g.y*.055-t*1.5+sin(g.x*.008+t*.5)*1.6),sin(g.y*.09+t*1.1+g.x*.012)+.6*sin(g.x*.021-t*1.7+g.y*.04));
  vec2 o=f*u*vec2(4.5,3.)*smoothstep(0.,.35,z);
  for(int i=0;i<8;i++){float a=t-D[i].z;if(a>0.&&a<3.5){vec2 e=(c-D[i].xy)*vec2(1.,2.4);float l=length(e)/u;float w=exp(-pow((l-a*120.)/26.,2.))*(1.-a/3.5);o+=normalize(e+.01)*w*sin((l-a*120.)*.22)*9.*u;}}
- k=ph(c+o);float lu=dot(k,vec3(.3,.59,.11));k=mix(k,mix(vec3(0.,.24,.46),vec3(.42,.95,1.),smoothstep(.08,.85,lu)),smoothstep(.0,.16,z)*.74);k=mix(k,vec3(0.,.62,.74),.16*smoothstep(.1,.9,z));k+=vec3(.5,.6,.7)*pow(max(0.,f.x*f.y*.5),5.)*.10*z;
- vec2 m=vec2(c.x+o.x*2.2,W-(d+o.y*2.2)/.40);float h=m.y>0.?texture2D(H,m/R).r:0.;k=mix(k,vec3(.93,.97,1.),h*.62*(1.-smoothstep(.5,.95,z)));}
- gl_FragColor=vec4(k,1.);}`;
+ k=rich(px(at(c+o)),.62);float lu=dot(k,Y);
+ k=mix(k,mix(vec3(0.,.20,.44),vec3(.42,.92,1.),smoothstep(.06,.85,lu)),smoothstep(0.,.3,z)*.55);k=mix(k,k*k*(3.-2.*k),.3)*1.06;
+ k+=vec3(.8,.95,1.)*pow(clamp(f.x*f.y*.62,0.,1.),6.)*.16*smoothstep(.25,.8,lu);
+ vec2 m=vec2(c.x+o.x*2.2,W-(d+o.y*2.2)/.40);float h=m.y>0.?texture2D(H,m/R).r:0.;k=mix(k,vec3(.95,.98,1.),h*.6*(1.-smoothstep(.5,.95,z)));}
+ vec2 v=c/R-.5;k*=1.-dot(v,v)*.3;
+ gl_FragColor=vec4(clamp(k,0.,1.)*smoothstep(-.4,.9,T),1.);}`;
  const pr=gl.createProgram();for(const[ty,src]of[[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,fs]]){const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(s));return}gl.attachShader(pr,s)}
  gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
  const U=n=>gl.getUniformLocation(pr,n),tex=(i,s)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);if(s)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,s)};
@@ -90,5 +97,5 @@ if(!calm){const F=$$('.film figure'),film=$('#film');F.forEach(f=>f.firstElement
  const drops=new Float32Array(24).fill(-99);let di=0,lx=0,ly=0,t=0;
  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)*dpr,y=(e.clientY-r.top)*dpr;if(Math.hypot(x-lx,y-ly)<90*dpr)return;lx=x;ly=y;drops.set([x,y,t],di*3);di=(di+1)%8},{passive:true});
  size();new ResizeObserver(size).observe(hero);addEventListener('relabel',()=>requestAnimationFrame(size));let vis=true;new IntersectionObserver(([e])=>{if(e.isIntersecting&&!vis){vis=true;requestAnimationFrame(draw)}else vis=e.isIntersecting}).observe(hero);
- function draw(n){t=n/1000;gl.uniform1f(U('t'),t);gl.uniform3fv(U('D'),drops);gl.drawArrays(gl.TRIANGLES,0,3);hero.classList.add('live');if(vis)requestAnimationFrame(draw)}
+ let t0=0;function draw(n){t=n/1000;t0||=t;gl.uniform1f(U('T'),t-t0);gl.uniform1f(U('t'),t);gl.uniform3fv(U('D'),drops);gl.drawArrays(gl.TRIANGLES,0,3);hero.classList.add('live');if(vis)requestAnimationFrame(draw)}
  requestAnimationFrame(draw)})();
