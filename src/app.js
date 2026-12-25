@@ -31,7 +31,7 @@ const pick=(k,n)=>{$('#por').value=k;$('#n').value=n||{stay:2,wedding:80,work:30
 const RM=[['Individual','Single',1,'hab1'],['Doble','Double',2,'hab4'],['Doble cabaña','Cabin double',2,'hab5'],['Triple','Triple',3,'hab3'],['Cuádruple','Quadruple',4,'hab2'],['Quíntuple','Quintuple',5,'hab6'],['Séxtuple','Sextuple',6,'balcon']];
 function rooms(){const es=L==='es',f=s=>new Date(s+'T12:00').toLocaleDateString(es?'es-CO':'en-US',{day:'numeric',month:'long'}),a=$('#d1').value,b=$('#d2').value;
  if(a&&b){const l=Object.assign(document.createElement('a'),{href:'#trato',textContent:es?'Cambiar fechas':'Change dates'});$('#when').replaceChildren(es?`Tarifas del ${f(a)} al ${f(b)}. `:`Rates for ${f(a)} to ${f(b)}. `,l)}
- $('#cards').innerHTML=RM.map(([e,n,c,i],k)=>`<li><a class="card" target="_blank" rel="noopener" href="${engine(c).replace(/&/g,'&amp;')}"><img src="/img/${i}.webp" alt="" loading="lazy"><div><strong>${es?e:n}</strong><span>${es?(c>1?`Hasta ${c} personas`:'1 persona'):(c>1?`Sleeps ${c}`:'Sleeps 1')}${k===2?(es?', precio económico':', lower price'):''}</span><b>${es?'Ver tarifas':'See rates'}</b></div></a></li>`).join('')}
+ $('#cards').innerHTML=RM.map(([e,n,c,i],k)=>`<li><a class="card" target="_blank" rel="noopener" href="${engine(c).replace(/&/g,'&amp;')}"><img src="/img/${i}.webp" alt="" loading="lazy"><div><strong>${es?e:n}</strong><span>${es?(c>1?`Hasta ${c} personas`:'1 persona'):(c>1?`Sleeps ${c}`:'Sleeps 1')}${k===2?(es?', económica':', lower price'):''}</span><b>${es?'Ver tarifas':'See rates'}</b></div></a></li>`).join('')}
 ['#d1','#d2'].forEach(s=>$(s).addEventListener('change',()=>setTimeout(rooms)));
 /* reel */
 const W=[
