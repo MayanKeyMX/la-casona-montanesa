@@ -12,8 +12,9 @@ export async function enhance(input,{trim=0,width=1920,color=1.2}={}){
   return sharp(clear).resize({width,kernel:'lanczos3'}).sharpen({sigma:.9,m1:.4,m2:1.5,x1:2,y2:8,y3:12}).webp({quality:82}).toBuffer();
 }
 export async function preview(photo,out){
-  const base=await sharp(photo).resize({width:1200}).modulate({brightness:1.06,saturation:1.1}).toBuffer();
-  await sharp(base).extract({left:0,top:120,width:1200,height:630}).composite([{input:'src/brand/og.svg'}]).jpeg({quality:84,mozjpeg:true}).toFile(out);
+  const H=424,fade=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${H}"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#f4efe4"/><stop offset=".16" stop-color="#f4efe4" stop-opacity="0"/></linearGradient></defs><rect width="1200" height="${H}" fill="url(#g)"/></svg>`);
+  const pic=await sharp(await sharp(photo).resize({width:1200}).toBuffer()).extract({left:0,top:144,width:1200,height:H}).composite([{input:fade}]).png().toBuffer();
+  await sharp({create:{width:1200,height:630,channels:3,background:'#f4efe4'}}).composite([{input:pic,left:0,top:630-H},{input:'src/brand/og.svg'}]).jpeg({quality:84,mozjpeg:true}).toFile(out);
 }
 const WIDTH={reflejo:2200,novios:1300,mesa:1300},people=['ceremonia','novios','pastel','carnaval','baile','desfile','pista','velas','recepcion'];
 if(process.argv[1].endsWith('build.mjs')){
@@ -21,7 +22,7 @@ await mkdir('dist/img',{recursive:true});
 await cp('src','dist',{recursive:true});
 await Promise.all(P.map(async([s,o,trim])=>{
   const r=await fetch(B+s+'.jpg'); if(!r.ok) throw new Error(`${s}: ${r.status}`);
-  const out=await enhance(Buffer.from(await r.arrayBuffer()),{trim,width:WIDTH[o]||(o.startsWith('hab')?1200:1920),color:people.includes(o)?1.12:1.24});
+  const out=await enhance(Buffer.from(await r.arrayBuffer()),{trim,width:WIDTH[o]||(o.startsWith('hab')?1200:1920),color:o==='pano'?.64:people.includes(o)?1.02:1});
   await writeFile(`dist/img/${o}.webp`,out);
 }));
 // The finished film (three Higgsfield flights joined, 42 s, 1080p, silent)
