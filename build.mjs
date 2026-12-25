@@ -11,6 +11,10 @@ export async function enhance(input,{trim=0,width=1920,color=1.2}={}){
   const clear=await sharp(base).sharpen({sigma:10,m1:.35,m2:.35,x1:2,y2:9,y3:9}).modulate({saturation:color}).png().toBuffer();
   return sharp(clear).resize({width,kernel:'lanczos3'}).sharpen({sigma:.9,m1:.4,m2:1.5,x1:2,y2:8,y3:12}).webp({quality:82}).toBuffer();
 }
+export async function preview(photo,out){
+  const base=await sharp(photo).resize({width:1200}).modulate({brightness:1.06,saturation:1.1}).toBuffer();
+  await sharp(base).extract({left:0,top:120,width:1200,height:630}).composite([{input:'src/brand/og.svg'}]).jpeg({quality:84,mozjpeg:true}).toFile(out);
+}
 const WIDTH={reflejo:2200,novios:1300,mesa:1300},people=['ceremonia','novios','pastel','carnaval','baile','desfile','pista','velas','recepcion'];
 if(process.argv[1].endsWith('build.mjs')){
 await mkdir('dist/img',{recursive:true});
@@ -23,6 +27,7 @@ await Promise.all(P.map(async([s,o,trim])=>{
 // The finished film (three Higgsfield flights joined, 42 s, 1080p, silent)
 const f=await fetch('https://d2ol7oe51mr4n9.cloudfront.net/user_3K1eFkxFueK50wlcWYAN3iVhFBl/cb59ddf3-1bcf-4874-94dd-8514d54c585f.mp4');
 if(!f.ok) throw new Error('film: '+f.status); await writeFile('dist/film.mp4',Buffer.from(await f.arrayBuffer()));
-const l=await fetch(B+'logo.png'); await writeFile('dist/img/logo.png',Buffer.from(await l.arrayBuffer()));
+// Link preview: the real pool photo with the saying and the logo on top
+await preview('dist/img/reflejo.webp','dist/og.jpg');
 console.log('photos',P.length);
 }

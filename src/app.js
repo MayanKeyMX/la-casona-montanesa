@@ -67,7 +67,7 @@ const C=[
  new IntersectionObserver(([e])=>{e.isIntersecting&&want?v.play().catch(()=>{}):v.pause()},{threshold:.25}).observe(v)}
 /* living pool: the photo's water ripples and mirrors the headline */
 (async()=>{if(calm)return;const cv=$('#agua'),gl=cv.getContext('webgl',{alpha:false});if(!gl)return;
- const im=new Image();im.src='/img/reflejo.webp';try{await im.decode();await document.fonts.load('800 40px Archivo')}catch{return}
+ const im=new Image();im.src='/img/reflejo.webp';try{await im.decode();await document.fonts.load('600 40px "Cormorant Garamond"')}catch{return}
  /* the photo itself is untouched apart from color and contrast; only the water surface moves. .487 is its waterline */
  const fs=`precision highp float;uniform sampler2D P,H;uniform vec2 R,O,S;uniform float t,W,T;uniform vec3 D[8];
  const vec3 Y=vec3(.3,.59,.11);
@@ -96,7 +96,7 @@ const C=[
   const ih=Math.max(W/ar,wl/v,(H-wl)/(1-v)),iw=ih*ar,ox=(W-iw)*(small?.27:.5);
   gl.uniform2f(U('R'),cv.width,cv.height);gl.uniform1f(U('W'),wl*dpr);gl.uniform2f(U('O'),ox*dpr,(wl-v*ih)*dpr);gl.uniform2f(U('S'),iw*dpr,ih*dpr);
   tc.width=cv.width;tc.height=cv.height;const x=tc.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,tc.width,tc.height);
-  if(!small){const r=h1.getBoundingClientRect(),fz=parseFloat(getComputedStyle(h1).fontSize);x.scale(dpr,dpr);x.font=`800 ${fz}px Archivo`;try{x.fontStretch='expanded';x.letterSpacing=-.035*fz+'px'}catch{}x.fillStyle='#fff';x.textBaseline='alphabetic';x.translate(r.left-hb.left,r.top-hb.top+fz*.84);x.scale(r.width/x.measureText(h1.textContent).width,1);x.fillText(h1.textContent,0,0)}
+  if(!small){const r=h1.getBoundingClientRect(),fz=parseFloat(getComputedStyle(h1).fontSize);x.scale(dpr,dpr);x.font=`600 ${fz}px "Cormorant Garamond"`;try{x.letterSpacing=-.02*fz+'px'}catch{}x.fillStyle='#fff';x.textBaseline='alphabetic';x.translate(r.left-hb.left,r.top-hb.top+fz*.82);x.scale(r.width/x.measureText(h1.textContent).width,1);x.fillText(h1.textContent,0,0)}
   gl.activeTexture(gl.TEXTURE1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc)};
  const drops=new Float32Array(24).fill(-99);let di=0,lx=0,ly=0,t=0;
  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)*dpr,y=(e.clientY-r.top)*dpr;if(Math.hypot(x-lx,y-ly)<90*dpr)return;lx=x;ly=y;drops.set([x,y,t],di*3);di=(di+1)%8},{passive:true});
